@@ -1,0 +1,43 @@
+{
+  "name": "san-vibe-on-dance-studio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:android": "node scripts/build-android.mjs",
+    "android:sync": "npx cap sync android",
+    "android:apk": "node scripts/build-apk.mjs",
+    "android:open": "npx cap open android",
+    "set:google": "node ../scripts/set-google-client.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@hookform/resolvers": "^7.0.14",
+    "@react-oauth/google": "^0.13.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
+    "chart.js": "^4.6.3",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-chartjs-2": "^6.0.0",
+    "react-dom": "^19.3.1",
+    "react-hot-toast": "^2.6.1",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

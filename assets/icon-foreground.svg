@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="372" fill="#FFD700"/>
+  <text x="512" y="598" text-anchor="middle"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="238" font-weight="800" letter-spacing="4"
+        fill="#1A1A1A">SVO</text>
+  <path d="M 342 650 q 170 52 340 0" fill="none" stroke="#1A1A1A" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+</svg>
