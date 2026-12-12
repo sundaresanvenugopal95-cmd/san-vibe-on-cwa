@@ -1,8 +1,8 @@
 # San Vibe On Frontend
 
 React + TypeScript + Vite frontend for the San Vibe On dance studio manager.
-The Express API is a separate app in [`../backend/`](../backend/); see its
-[README](../backend/README.md) for setup.
+The Express API is deployed from a separate backend repository. Set the API
+base URL through `VITE_API_URL`.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ The Express API is a separate app in [`../backend/`](../backend/); see its
 
 ## Setup and development
 
-Run these commands from `frontend/`:
+Run these commands from the frontend repository root:
 
 ```bash
 npm ci
@@ -23,7 +23,7 @@ npm run dev
 Only copy `.env.example` the first time, so you do not overwrite existing
 settings. Vite serves the frontend at <http://localhost:5173>.
 
-Set these values in `frontend/.env`:
+Set these values in `.env`:
 
 | Variable | Purpose |
 | --- | --- |
@@ -31,8 +31,8 @@ Set these values in `frontend/.env`:
 | `VITE_GOOGLE_CLIENT_ID` | Google OAuth Web Client ID |
 
 The backend's `CLIENT_ORIGIN` must match the frontend origin. For Google login,
-the same Web Client ID must also be set as `GOOGLE_CLIENT_ID` in the backend.
-See the [backend setup guide](../backend/README.md).
+the same Web Client ID must also be set as `GOOGLE_CLIENT_ID` in the backend
+repository's deployment environment.
 
 ## Build and preview
 
@@ -42,20 +42,20 @@ npm run preview
 npm run lint
 ```
 
-The production files are written to `frontend/dist/`. To deploy the frontend
-separately, use `frontend/` as the hosting root, run `npm ci` and
+The production files are written to `dist/`. To deploy the frontend, use the
+repository root as the hosting root, run `npm ci` and
 `npm run build`, and publish `dist/`. Set `VITE_API_URL` and
 `VITE_GOOGLE_CLIENT_ID` in the hosting provider before building.
 
 ## Build an Android debug APK
 
-The Android project is in `frontend/android/`. Install JDK 21 and the Android
+The Android project is in `android/`. Install JDK 21 and the Android
 SDK first. Install the SDK platform and build-tools versions listed in
-`frontend/android/variables.gradle`, along with Android platform-tools. On macOS, the
+`android/variables.gradle`, along with Android platform-tools. On macOS, the
 APK build helper looks for JDK 21 and defaults to `~/Library/Android/sdk` for
 the Android SDK.
 
-From `frontend/`, install dependencies and build/sync the web app:
+From the frontend repository root, install dependencies and build/sync the web app:
 
 ```bash
 npm ci
@@ -88,8 +88,7 @@ adb devices
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The APK is at
-`frontend/android/app/build/outputs/apk/debug/app-debug.apk`. The generated
+The APK is at `android/app/build/outputs/apk/debug/app-debug.apk`. The generated
 debug APK is for testing; publishing through Google Play requires a signed
 release build. Google sign-in through an embedded WebView is not supported by
 Google, so use the configured demo login for development or implement native
@@ -97,12 +96,12 @@ Google sign-in for a production APK.
 
 ## Build and download the APK from GitHub
 
-The repository includes a GitHub Actions workflow at
-`.github/workflows/build-apk.yml`. It builds the debug APK on pushes that change
-`frontend/` and can also be started manually.
+The frontend repository includes a GitHub Actions workflow at
+`.github/workflows/build-apk.yml`. It builds the debug APK on pushes and can
+also be started manually.
 
-1. Push the workflow and frontend code to GitHub.
-2. In the repository, open **Settings > Secrets and variables > Actions >
+1. Push the workflow and frontend code to the frontend GitHub repository.
+2. In that repository, open **Settings > Secrets and variables > Actions >
    Variables** and add:
    - `VITE_API_URL`: your deployed backend URL ending in `/api`.
    - `VITE_GOOGLE_CLIENT_ID`: your Google Web Client ID (optional if Google
@@ -113,3 +112,4 @@ The repository includes a GitHub Actions workflow at
    `san-vibe-on-debug-apk` from the **Artifacts** section.
 
 The artifact is a debug APK for testing, not a signed Google Play release.
+GitHub keeps the workflow artifact for 14 days.
