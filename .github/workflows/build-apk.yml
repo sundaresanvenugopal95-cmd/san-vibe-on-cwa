@@ -38,14 +38,9 @@ jobs:
 
       - name: Build and sync frontend
         env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://san-vibe-on-server.onrender.com/api' }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
-        run: |
-          if [ -z "$VITE_API_URL" ]; then
-            echo "::error::Set the repository variable VITE_API_URL to your deployed API URL ending in /api."
-            exit 1
-          fi
-          npm run build:android
+        run: npm run build:android
 
       - name: Build debug APK
         run: npm run android:apk
